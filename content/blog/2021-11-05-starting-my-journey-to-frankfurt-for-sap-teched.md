@@ -3,6 +3,7 @@ date: 2021-11-05
 title: Starting my journey to Frankfurt for SAP TechEd
 description: First work trip since lockdown - travelling by train to Frankfurt via London and Brussels to prepare for SAP TechEd.
 tags:
+  - thinking-aloud
   - sap
   - travel
   - teched

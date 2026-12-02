@@ -3,6 +3,7 @@ date: 2021-03-24
 title: So I've got the bare minimum set up for this journal
 description: Setting up the thinking-aloud repo with an Atom feed, labels, and a GitHub Actions workflow.
 tags:
+  - thinking-aloud
   - journalling
   - github
   - githubactions

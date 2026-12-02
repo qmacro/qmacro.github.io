@@ -3,6 +3,7 @@ date: 2021-07-20
 title: I've decided to double down on my tmux fu
 description: Learning tmux pane commands by writing them down and practising them deliberately.
 tags:
+  - thinking-aloud
   - tmux
   - tools
   - learning

@@ -3,6 +3,7 @@ date: 2021-07-26
 title: I listened to a @betatalksnl podcast on a walk this morning
 description: Reflections on a podcast covering mentorship, knowledge depletion, and the overuse of GraphQL at the expense of REST and OData.
 tags:
+  - thinking-aloud
   - rest
   - graphql
   - odata

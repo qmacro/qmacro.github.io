@@ -3,6 +3,7 @@ date: 2021-04-09
 title: I've been thinking about field naming conventions
 description: On the beauty of SAP R/2's 5-character uppercase field names and the problems with longer, mixed-case naming conventions.
 tags:
+  - thinking-aloud
   - sap
   - programming
 ---

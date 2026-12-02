@@ -3,6 +3,7 @@ date: 2021-08-09
 title: Demo journal creation in tmux popup
 description: A short demo of creating a journal entry from a tmux popup, with an asciinema recording.
 tags:
+  - thinking-aloud
   - tmux
   - journalling
 ---

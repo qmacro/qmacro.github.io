@@ -3,6 +3,7 @@ date: 2021-03-25
 title: I love the "Today I Learned" (TIL) idea
 description: Thinking about the "Want To Learn" (WTL) concept as the other side of the TIL coin.
 tags:
+  - thinking-aloud
   - learning
   - til
 ---

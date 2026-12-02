@@ -3,6 +3,7 @@ date: 2021-04-07
 title: One consequence of using repo issues for journal entries
 description: On the openness of using GitHub issues for journalling, and how the workflow guards against external contributors.
 tags:
+  - thinking-aloud
   - journalling
   - github
   - githubactions

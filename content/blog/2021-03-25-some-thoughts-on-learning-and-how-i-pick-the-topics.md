@@ -3,6 +3,7 @@ date: 2021-03-25
 title: Some thoughts on learning, and how I pick the topics
 description: Reflecting on lifelong learning, how related topics lead naturally to new knowledge, and the importance of regular refreshing of what we know.
 tags:
+  - thinking-aloud
   - learning
   - rest
   - http

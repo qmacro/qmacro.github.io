@@ -3,6 +3,7 @@ date: 2021-03-24
 title: Can't help overthinking what I should have as my first entry
 description: First journal entry - setting up a friction-free journalling system using tmux and gh.
 tags:
+  - thinking-aloud
   - journalling
   - tmux
   - writing

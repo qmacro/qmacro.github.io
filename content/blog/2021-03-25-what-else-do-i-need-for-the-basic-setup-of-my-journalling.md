@@ -3,6 +3,7 @@ date: 2021-03-25
 title: What else do I need for the basic setup of my journalling?
 description: Adding labels to distinguish actual journal entries from meta issues in the thinking-aloud repo.
 tags:
+  - thinking-aloud
   - journalling
   - github
 ---

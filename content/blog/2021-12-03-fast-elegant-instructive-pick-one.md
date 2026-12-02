@@ -3,6 +3,7 @@ date: 2021-12-03
 title: Fast, Elegant, Instructive - Pick One
 description: The trilemma of Advent of Code - you can solve a puzzle fast, elegantly, or instructively, but rarely more than one at a time.
 tags:
+  - thinking-aloud
   - adventofcode
   - learning
   - programming

@@ -3,6 +3,7 @@ date: 2021-04-07
 title: Does it make sense to create a workflow to clean up old workflow runs?
 description: Musing on whether a GitHub Actions workflow to auto-delete old workflow runs would be worthwhile.
 tags:
+  - thinking-aloud
   - githubactions
   - github
 ---

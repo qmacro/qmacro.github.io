@@ -3,6 +3,7 @@ date: 2021-08-08
 title: Revisiting my tmux workflow and journalling
 description: Rebuilding the journalling script to open the editor first, then prompt for a title, and launch it all from a tmux popup.
 tags:
+  - thinking-aloud
   - tmux
   - journalling
   - shell

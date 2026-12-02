@@ -3,6 +3,7 @@ date: 2021-12-01
 title: Valid JSON and what to call each piece?
 description: Settling on "value" as the right term for an individual piece of JSON, prompted by digging deeper into jq.
 tags:
+  - thinking-aloud
   - json
   - jq
 ---

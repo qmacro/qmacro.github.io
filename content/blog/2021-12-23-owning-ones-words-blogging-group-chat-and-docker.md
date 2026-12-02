@@ -3,6 +3,7 @@ date: 2021-12-23
 title: Owning one's words, blogging, group chat and Docker
 description: Reflecting on content ownership, decentralisation, and what it might take to containerise the older, federated communication tools we've lost.
 tags:
+  - thinking-aloud
   - blogging
   - decentralisation
   - docker
