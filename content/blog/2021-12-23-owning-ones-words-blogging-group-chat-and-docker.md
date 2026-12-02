@@ -9,6 +9,8 @@ tags:
   - docker
   - xmpp
 ---
+> Originally a short post in the [Thinking Aloud](/blog/posts/2021/03/25/a-new-journal-experiment-thinking-aloud/) blog.
+
 Different things have been colliding in my head about owning one's own words, decentralisation, group chat and Docker.
 
 Today in a coffee break I read a few posts, including the classic [Your words are wasted](https://www.hanselman.com/blog/your-words-are-wasted) by Scott Hanselman, and [Blogodammerung](http://www.tbray.org/ongoing/When/201x/2012/08/18/Blogodammerung) by Tim Bray. Both written in 2012 but just as relevant today, if not more. I also read and commented in a [Twitter thread started by Christian Drumm](https://twitter.com/ceedee666/status/1473923174261829634) on the search for a usable discussion forum platform.

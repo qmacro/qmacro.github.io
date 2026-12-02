@@ -8,6 +8,8 @@ tags:
   - learning
   - programming
 ---
+> Originally a short post in the [Thinking Aloud](/blog/posts/2021/03/25/a-new-journal-experiment-thinking-aloud/) blog.
+
 I'm intentionally only dabbling in [this year's Advent of Code](https://adventofcode.com/2021) because I know that the puzzles will get harder over the month, so much so that I won't have the time to dedicate to solving them.
 
 This approach has at least given me the "excuse" to just use whatever technique or language I feel like to solve the puzzles. I tried a bit of APL for day 1, used Bash for day 2, and have used standard JavaScript (rather than, say, [Ramda-flavoured](https://ramdajs.com)) for day 3. Moreover, I won't feel as guilty if I don't solve day 4. Then again, I'm on a private leaderboard and can't help seeing what others are up to, and feeling some competition and pressure!

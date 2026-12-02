@@ -8,6 +8,8 @@ tags:
   - github
   - githubactions
 ---
+> Originally a short post in the [Thinking Aloud](/blog/posts/2021/03/25/a-new-journal-experiment-thinking-aloud/) blog.
+
 One consequence of using repo issues for journal entries is that it's quite open.
 
 I just noticed that someone has added an issue recently and I'm currently not quite sure how I feel about it. The content of the issue is innocuous enough, and I think on balance I currently like how open things are. I've made efforts in the mechanics to guard against this sort of thing in that issues that are not created by me are not going to trigger any sort of update or processing.

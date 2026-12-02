@@ -7,6 +7,8 @@ tags:
   - tmux
   - journalling
 ---
+> Originally a short post in the [Thinking Aloud](/blog/posts/2021/03/25/a-new-journal-experiment-thinking-aloud/) blog.
+
 Here's an example of writing a new journal entry, invoked from the tmux binding "prefix M-j", in a popup window.
 
 I'll record with asciinema (I need to fix that vim hack) and share it online.
