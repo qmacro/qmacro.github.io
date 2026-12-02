@@ -9,7 +9,7 @@ tags:
   - docker
   - xmpp
 ---
-> Originally a short post in the [Thinking Aloud](/blog/posts/2021/03/25/a-new-journal-experiment-thinking-aloud/) blog.
+> Originally a short post in the [Thinking Aloud](/blog/posts/2021/03/25/a-new-journal-experiment-thinking-aloud/) journal.
 
 Different things have been colliding in my head about owning one's own words, decentralisation, group chat and Docker.
 

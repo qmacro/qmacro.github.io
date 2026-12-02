@@ -7,7 +7,7 @@ tags:
   - githubactions
   - github
 ---
-> Originally a short post in the [Thinking Aloud](/blog/posts/2021/03/25/a-new-journal-experiment-thinking-aloud/) blog.
+> Originally a short post in the [Thinking Aloud](/blog/posts/2021/03/25/a-new-journal-experiment-thinking-aloud/) journal.
 
 Does it make sense to create a workflow to clean up old workflow runs?
 

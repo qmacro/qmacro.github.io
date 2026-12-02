@@ -8,7 +8,7 @@ tags:
   - github
   - githubactions
 ---
-> Originally a short post in the [Thinking Aloud](/blog/posts/2021/03/25/a-new-journal-experiment-thinking-aloud/) blog.
+> Originally a short post in the [Thinking Aloud](/blog/posts/2021/03/25/a-new-journal-experiment-thinking-aloud/) journal.
 
 One consequence of using repo issues for journal entries is that it's quite open.
 

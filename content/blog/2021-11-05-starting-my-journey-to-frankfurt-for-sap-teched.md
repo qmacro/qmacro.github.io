@@ -8,7 +8,7 @@ tags:
   - travel
   - teched
 ---
-> Originally a short post in the [Thinking Aloud](/blog/posts/2021/03/25/a-new-journal-experiment-thinking-aloud/) blog.
+> Originally a short post in the [Thinking Aloud](/blog/posts/2021/03/25/a-new-journal-experiment-thinking-aloud/) journal.
 
 I'm travelling for work for the first time since lockdown started. I'm quite happy working quietly from home, but this is a welcome break from that, especially given the circumstances and context.
 

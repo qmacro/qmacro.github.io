@@ -7,7 +7,7 @@ tags:
   - tmux
   - journalling
 ---
-> Originally a short post in the [Thinking Aloud](/blog/posts/2021/03/25/a-new-journal-experiment-thinking-aloud/) blog.
+> Originally a short post in the [Thinking Aloud](/blog/posts/2021/03/25/a-new-journal-experiment-thinking-aloud/) journal.
 
 Here's an example of writing a new journal entry, invoked from the tmux binding "prefix M-j", in a popup window.
 

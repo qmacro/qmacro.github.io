@@ -8,7 +8,7 @@ tags:
   - github
   - githubactions
 ---
-> Originally a short post in the [Thinking Aloud](/blog/posts/2021/03/25/a-new-journal-experiment-thinking-aloud/) blog.
+> Originally a short post in the [Thinking Aloud](/blog/posts/2021/03/25/a-new-journal-experiment-thinking-aloud/) journal.
 
 So I've got the bare minimum set up for this journal, in the [thinking-aloud](https://github.com/qmacro/thinking-aloud) repository:
 

@@ -7,7 +7,7 @@ tags:
   - sap
   - programming
 ---
-> Originally a short post in the [Thinking Aloud](/blog/posts/2021/03/25/a-new-journal-experiment-thinking-aloud/) blog.
+> Originally a short post in the [Thinking Aloud](/blog/posts/2021/03/25/a-new-journal-experiment-thinking-aloud/) journal.
 
 I've been thinking about field naming conventions today, after the pleasantly opinionated threads on Twitter.
 

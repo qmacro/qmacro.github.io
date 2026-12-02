@@ -8,7 +8,7 @@ tags:
   - learning
   - programming
 ---
-> Originally a short post in the [Thinking Aloud](/blog/posts/2021/03/25/a-new-journal-experiment-thinking-aloud/) blog.
+> Originally a short post in the [Thinking Aloud](/blog/posts/2021/03/25/a-new-journal-experiment-thinking-aloud/) journal.
 
 I'm intentionally only dabbling in [this year's Advent of Code](https://adventofcode.com/2021) because I know that the puzzles will get harder over the month, so much so that I won't have the time to dedicate to solving them.
 

@@ -7,7 +7,7 @@ tags:
   - journalling
   - github
 ---
-> Originally a short post in the [Thinking Aloud](/blog/posts/2021/03/25/a-new-journal-experiment-thinking-aloud/) blog.
+> Originally a short post in the [Thinking Aloud](/blog/posts/2021/03/25/a-new-journal-experiment-thinking-aloud/) journal.
 
 What else do I need for the basic setup of my journalling here with Thinking Aloud?
 
