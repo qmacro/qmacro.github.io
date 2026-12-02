@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="en-GB">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Valid JSON and what to call each piece?</title>
+		<meta name="description" content="Settling on &quot;value&quot; as the right term for an individual piece of JSON, prompted by digging deeper into jq.">
+		<link rel="alternate" href="/feed/feed.xml" type="application/atom+xml" title="DJ Adams">
+		<link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+
+      <meta property="og:title" content="Valid JSON and what to call each piece?">
+        <meta property="og:site_name" content="DJ Adams">
+          <meta property="og:image" content="/images/site-image.png">
+        <meta property="og:description" content="Settling on &quot;value&quot; as the right term for an individual piece of JSON, prompted by digging deeper into jq.">
+        <meta property="og:url" content="https://qmacro.org/blog/posts/2021/12/01/valid-json-and-what-to-call-each-piece/">
+		
+		
+		
+		<style>/* This is an arbitrary CSS string added to the bundle */
+/* Defaults */
+:root {
+	--font-family: -apple-system, system-ui, sans-serif;
+	--font-family-heading: Georgia, serif;
+	--font-family-monospace: Consolas, Menlo, Monaco, Andale Mono WT, Andale Mono, Lucida Console, Lucida Sans Typewriter, DejaVu Sans Mono, Bitstream Vera Sans Mono, Liberation Mono, Nimbus Mono L, Courier New, Courier, monospace;
+}
+
+/* Theme colors */
+:root {
+	--color-accent:       #2d6a4f;
+	--color-accent-dark:  #1b4332;
+	--color-accent-faint: #eaf4ef;
+
+	--color-gray-20: #e8e8e8;
+	--color-gray-50: #999;
+	--color-gray-90: #222;
+
+	--background-color: #fff;
+
+	--text-color: #333;
+	--text-color-link: #2358c4;
+	--text-color-link-active: var(--color-accent-dark);
+	--text-color-link-visited: #7b3fa0;
+
+	--syntax-tab-size: 2;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--color-accent:       #52b788;
+		--color-accent-dark:  #2d6a4f;
+		--color-accent-faint: #0d2118;
+
+		--color-gray-20: #2a2a2a;
+		--color-gray-50: #888;
+		--color-gray-90: #d8ede5;
+
+		--background-color: #0d1f17;
+		--text-color: #d8ede5;
+
+		--text-color-link: #7aadff;
+		--text-color-link-active: var(--color-accent);
+		--text-color-link-visited: #c084d4;
+	}
+}
+
+
+/* Global */
+* {
+	box-sizing: border-box;
+}
+
+@view-transition {
+	navigation: auto;
+}
+
+::selection {
+	background: var(--color-accent);
+	color: #fff;
+}
+
+html,
+body {
+	padding: 0;
+	margin: 0 auto;
+	font-family: var(--font-family);
+	color: var(--text-color);
+	background-color: var(--background-color);
+}
+
+html {
+	overflow-y: scroll;
+}
+
+body {
+	max-width: 46em;
+	border-top: 4px solid var(--color-accent);
+}
+
+/* https://www.a11yproject.com/posts/how-to-hide-content/ */
+.visually-hidden:not(:focus):not(:active) {
+	clip: rect(0 0 0 0);
+	clip-path: inset(50%);
+	height: 1px;
+	overflow: hidden;
+	position: absolute;
+	white-space: nowrap;
+	width: 1px;
+}
+
+/* Fluid images via https://www.zachleat.com/web/fluid-images/ */
+img {
+	max-width: 100%;
+}
+img[width][height] {
+	height: auto;
+}
+img[src$=".svg"] {
+	width: 100%;
+	height: auto;
+	max-width: none;
+}
+video,
+iframe {
+	width: 100%;
+	height: auto;
+}
+iframe {
+	aspect-ratio: 16/9;
+}
+
+p:last-child {
+	margin-bottom: 0;
+}
+p {
+	line-height: 1.6;
+}
+
+li {
+	line-height: 1.6;
+}
+
+hr {
+	border: none;
+	border-top: 1px solid var(--color-gray-20);
+	margin: 2em 0;
+}
+
+a[href] {
+	color: var(--text-color-link);
+	text-underline-offset: 3px;
+	text-decoration-thickness: 1px;
+}
+a[href]:visited {
+	color: var(--text-color-link-visited);
+}
+a[href]:hover,
+a[href]:active {
+	color: var(--text-color-link-active);
+}
+
+main,
+footer {
+	padding: 1rem 4rem;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+	font-family: var(--font-family-heading);
+	line-height: 1.2;
+}
+
+em strong,
+strong em {
+	font-weight: 800;
+}
+
+h1 {
+	font-size: 2em;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	margin-top: 0.5em;
+}
+
+h2 {
+	font-size: 1.4em;
+	font-weight: 700;
+}
+
+h3 {
+	font-size: 1.1em;
+	font-weight: 700;
+}
+
+main > heading-anchors > *:first-child,
+main > *:first-child {
+	margin-top: 0;
+}
+
+/* Header */
+header {
+	display: flex;
+	gap: 1em;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	padding: 1em;
+	border-bottom: 1px solid var(--color-gray-20);
+}
+
+.home-link {
+	flex-grow: 1;
+	font-family: var(--font-family-heading);
+	font-size: 1.1em;
+	font-weight: 700;
+	text-decoration: none;
+	color: var(--text-color);
+}
+.home-link:visited {
+	color: var(--text-color);
+}
+.home-link:hover {
+	color: var(--color-accent);
+}
+
+#skip-link {
+	text-decoration: none;
+	background: var(--background-color);
+	color: var(--text-color);
+	padding: 0.5rem 1rem;
+	border: 1px solid var(--color-gray-90);
+	border-radius: 2px;
+}
+
+#skip-link.visually-hidden:focus {
+	position: absolute;
+	top: 1rem;
+	left: 1rem;
+	z-index: 999;
+}
+
+/* Nav */
+.nav {
+	display: flex;
+	gap: .5em 1em;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+.nav-item {
+	display: inline-block;
+}
+.nav-item a[href] {
+	text-decoration: none;
+	color: var(--color-gray-50);
+	font-size: 0.9em;
+}
+.nav-item a[href]:hover {
+	color: var(--color-accent);
+}
+.nav a[href][aria-current="page"] {
+	color: var(--color-accent);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+/* Posts list */
+.postlist {
+	counter-reset: start-from var(--postlist-index);
+	list-style: none;
+	padding: 0;
+}
+.postlist-item {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	counter-increment: start-from -1;
+	margin-bottom: 1.5em;
+}
+.postlist-item:before {
+	display: inline-block;
+	pointer-events: none;
+	line-height: 100%;
+	text-align: right;
+	margin-left: -1.5rem;
+}
+.postlist-date,
+.postlist-item:before {
+	font-size: 0.8em;
+	color: var(--color-gray-50);
+}
+.postlist-date {
+	word-spacing: -0.5px;
+}
+.postlist-link {
+	font-size: 1.1875em;
+	font-weight: 600;
+	flex-basis: calc(100% - 1.5rem);
+	text-underline-position: from-font;
+	text-underline-offset: 3px;
+	text-decoration-thickness: 1px;
+}
+.postlist-item-active .postlist-link {
+	font-weight: bold;
+}
+
+/* Tags */
+.post-tag {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-style: italic;
+}
+
+.tag-count {
+	font-size: 0.85em;
+	font-style: normal;
+	opacity: 0.65;
+}
+
+.post-description-list {
+	font-size: 0.9em;
+	color: var(--color-gray-90);
+	line-height: 1.5;
+	margin-top: 0.25em;
+	flex-basis: 100%;
+}
+
+.postlist-tags {
+	flex-basis: 100%;
+	margin-top: 0.4em;
+}
+
+.post-description-main {
+	font-style: italic;
+	color: var(--color-gray-50);
+}
+
+.postlist-item > .post-tag {
+	align-self: center;
+}
+
+/* Tags list */
+.post-metadata {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: .5em;
+	list-style: none;
+	padding: 0;
+	margin: 0 0 1em 0;
+}
+.post-metadata time {
+	margin-right: 0.5em;
+	color: var(--color-gray-50);
+	font-size: 0.875em;
+}
+.post-metadata a[href] {
+	background: var(--color-accent-faint);
+	color: var(--color-accent-dark);
+	border-radius: 3px;
+	padding: 0.1em 0.5em;
+	font-size: 0.8em;
+	text-decoration: none;
+}
+.post-metadata a[href]:hover {
+	background: var(--color-accent);
+	color: #fff;
+}
+
+/* Prev/next navigation */
+.links-nextprev {
+	display: flex;
+	justify-content: space-between;
+	gap: .5em 1em;
+	list-style: "";
+	border-top: 1px solid var(--color-gray-20);
+	padding: 1em 0;
+}
+.links-nextprev > * {
+	flex-grow: 1;
+}
+.links-nextprev-next {
+	text-align: right;
+}
+
+/* Tables */
+table {
+	margin: 1em 0;
+}
+table td,
+table th {
+	padding-right: 1em;
+}
+
+/* Blockquote */
+blockquote {
+	margin: 1em 0;
+	padding: 0.1em 1em 1em 1em;
+	border-left: 3px solid var(--color-accent);
+	background: var(--color-accent-faint);
+	font-style: italic;
+}
+
+/* Code */
+pre,
+code {
+	font-family: var(--font-family-monospace);
+}
+
+code:not([class*="language-"]) {
+	color: var(--color-accent-dark);
+	background: var(--color-accent-faint);
+	padding: 0.15em 0.35em;
+	border-radius: 3px;
+	font-size: 0.9em;
+	word-break: break-word;
+}
+
+pre:not([class*="language-"]) {
+	background: #f6faf9;
+	border-left: 3px solid var(--color-accent);
+	padding: 1em 1.25em;
+	margin: 0.75em 0;
+	line-height: 1.375;
+	overflow-x: auto;
+	-moz-tab-size: var(--syntax-tab-size);
+	-o-tab-size: var(--syntax-tab-size);
+	tab-size: var(--syntax-tab-size);
+	-webkit-hyphens: none;
+	-ms-hyphens: none;
+	hyphens: none;
+	direction: ltr;
+	text-align: left;
+	white-space: pre;
+	word-spacing: normal;
+	word-break: normal;
+}
+
+@media (prefers-color-scheme: dark) {
+	pre:not([class*="language-"]) {
+		background: #0d2420;
+	}
+}
+
+@media (max-width: 640px) {
+	main,
+	footer {
+		padding: 1rem 0.75rem;
+	}
+	header {
+		padding: 0.75rem;
+	}
+}
+
+pre[class*="language-"],
+code[class*="language-"] {
+	line-height: 1.2em !important;
+	font-size: 0.93em !important;
+}
+
+.recent-topics {
+	margin-bottom: 2em;
+}
+
+/* Figures */
+figure {
+	margin: 1.5em 0;
+}
+figcaption {
+	font-size: 0.85em;
+	color: var(--color-gray-50);
+	font-style: italic;
+	margin-top: 0.4em;
+	text-align: center;
+}
+
+/* Table of contents */
+.toc {
+	border: 1px solid var(--color-gray-20);
+	border-radius: 4px;
+	background: var(--color-accent-faint);
+	padding: 0.75em 1em;
+	margin: 1em 0 1.5em;
+	font-size: 0.85em;
+}
+.toc ol {
+	margin: 0;
+	padding-left: 1.2em;
+	list-style: decimal;
+}
+.toc-level-3 { padding-left: 1em; }
+.toc-level-4 { padding-left: 2em; }
+.toc a[href] {
+	text-decoration: none;
+	color: var(--color-accent-dark);
+}
+.toc a[href]:hover {
+	text-decoration: underline;
+}
+/**
+ * prism.js default theme for JavaScript, CSS and HTML
+ * Based on dabblet (http://dabblet.com)
+ * @author Lea Verou
+ */
+
+code[class*="language-"],
+pre[class*="language-"] {
+	color: black;
+	background: none;
+	text-shadow: 0 1px white;
+	font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+	font-size: 1em;
+	text-align: left;
+	white-space: pre;
+	word-spacing: normal;
+	word-break: normal;
+	word-wrap: normal;
+	line-height: 1.5;
+
+	-moz-tab-size: 4;
+	-o-tab-size: 4;
+	tab-size: 4;
+
+	-webkit-hyphens: none;
+	-moz-hyphens: none;
+	-ms-hyphens: none;
+	hyphens: none;
+}
+
+pre[class*="language-"]::-moz-selection, pre[class*="language-"] ::-moz-selection,
+code[class*="language-"]::-moz-selection, code[class*="language-"] ::-moz-selection {
+	text-shadow: none;
+	background: #b3d4fc;
+}
+
+pre[class*="language-"]::selection, pre[class*="language-"] ::selection,
+code[class*="language-"]::selection, code[class*="language-"] ::selection {
+	text-shadow: none;
+	background: #b3d4fc;
+}
+
+@media print {
+	code[class*="language-"],
+	pre[class*="language-"] {
+		text-shadow: none;
+	}
+}
+
+/* Code blocks */
+pre[class*="language-"] {
+	padding: 1em;
+	margin: .5em 0;
+	overflow: auto;
+}
+
+:not(pre) > code[class*="language-"],
+pre[class*="language-"] {
+	background: #f5f2f0;
+}
+
+/* Inline code */
+:not(pre) > code[class*="language-"] {
+	padding: .1em;
+	border-radius: .3em;
+	white-space: normal;
+}
+
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+	color: slategray;
+}
+
+.token.punctuation {
+	color: #999;
+}
+
+.token.namespace {
+	opacity: .7;
+}
+
+.token.property,
+.token.tag,
+.token.boolean,
+.token.number,
+.token.constant,
+.token.symbol,
+.token.deleted {
+	color: #905;
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+	color: #690;
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string {
+	color: #9a6e3a;
+	/* This background color was intended by the author of this theme. */
+	background: hsla(0, 0%, 100%, .5);
+}
+
+.token.atrule,
+.token.attr-value,
+.token.keyword {
+	color: #07a;
+}
+
+.token.function,
+.token.class-name {
+	color: #DD4A68;
+}
+
+.token.regex,
+.token.important,
+.token.variable {
+	color: #e90;
+}
+
+.token.important,
+.token.bold {
+	font-weight: bold;
+}
+.token.italic {
+	font-style: italic;
+}
+
+.token.entity {
+	cursor: help;
+}
+/*
+ * New diff- syntax
+ */
+
+pre[class*="language-diff-"] {
+	--eleventy-code-padding: 1.25em;
+	padding-left: var(--eleventy-code-padding);
+	padding-right: var(--eleventy-code-padding);
+}
+.token.deleted {
+	background-color: hsl(0, 51%, 37%);
+	color: inherit;
+}
+.token.inserted {
+	background-color: hsl(126, 60%, 70%);
+	color: inherit;
+}
+
+/* Make the + and - characters unselectable for copy/paste */
+.token.prefix.unchanged,
+.token.prefix.inserted,
+.token.prefix.deleted {
+	-webkit-user-select: none;
+	user-select: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding-top: 2px;
+	padding-bottom: 2px;
+}
+.token.prefix.inserted,
+.token.prefix.deleted {
+	width: var(--eleventy-code-padding);
+	background-color: rgba(0,0,0,.2);
+}
+
+/* Optional: full-width background color */
+.token.inserted:not(.prefix),
+.token.deleted:not(.prefix) {
+	display: block;
+	margin-left: calc(-1 * var(--eleventy-code-padding));
+	margin-right: calc(-1 * var(--eleventy-code-padding));
+	text-decoration: none; /* override del, ins, mark defaults */
+	color: inherit; /* override del, ins, mark defaults */
+}
+.utterances {
+  margin-left: inherit !important;
+}</style>
+		
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-4WQKBG0L4Y"></script>
+    
+
+	</head>
+	<body>
+		<a href="#main" id="skip-link" class="visually-hidden">Skip to main content</a>
+
+		<header>
+			<a href="/" class="home-link">DJ Adams</a>
+			<nav>
+				<h2 class="visually-hidden" id="top-level-navigation-menu">Top level navigation menu</h2>
+				<ul class="nav">
+					<li class="nav-item"><a href="/">Home</a></li>
+					<li class="nav-item"><a href="/about/">About</a></li>
+					<li class="nav-item"><a href="/blog/">Blog</a></li>
+					<li class="nav-item"><a href="/tags/">Tags</a></li>
+					<li class="nav-item"><a href="/feed.xml">Feed</a></li>
+				</ul>
+			</nav>
+		</header>
+
+		<main id="main">
+			<heading-anchors>
+				
+
+
+<h1 id="valid-json-and-what-to-call-each-piece">Valid JSON and what to call each piece?</h1>
+
+<ul class="post-metadata">
+	<li><time datetime="2021-12-01">01 December 2021</time></li>
+  <li><a href="/tags/thinking-aloud/">thinking-aloud</a>, </li>
+  <li><a href="/tags/json/">json</a>, </li>
+  <li><a href="/tags/jq/">jq</a></li>
+</ul>
+
+<p class="post-description-main">Settling on "value" as the right term for an individual piece of JSON, prompted by digging deeper into jq.</p>
+
+<blockquote>
+<p>Originally a short post in the <a href="/blog/posts/2021/03/25/a-new-journal-experiment-thinking-aloud/">Thinking Aloud</a> journal.</p>
+</blockquote>
+<p>I've been thinking recently about what name to use for something. That something is a piece of JSON. A JSON &quot;thing&quot;. These thoughts have become more frequent as I've been digging deeper into <code>jq</code>, the command line JSON processor.</p>
+<p><code>jq</code> will accept a piece of JSON and process it as expected. But it will also accept multiple, err, pieces, and process them in sequence. Why is this important? Well, lists of such JSON pieces are common in various APIs that emit data represented in records, records that have potentially complex structure beyond just a list of fields. And often these records are represented as JSON objects.</p>
+<p>There's even a recognised format for this type of &quot;records of JSON&quot; data, and that is <a href="http://ndjson.org/">ndjson</a> - &quot;newline-delimited JSON&quot;. This makes a lot of sense, and also lends itself to streaming APIs and pipelines, where individual JSON objects can be emitted as and when ready, as self-contained records, one at a time.</p>
+<p>However these pieces are sometimes something other than JSON objects (JSON objects are recognisable by the enclosing braces, like this: <code>{ ... }</code>). They could be JSON arrays, which are recognisable by the enclosing square brackets: <code>[ ... ]</code>.</p>
+<p>What's going to make you sit up and take a double gulp of coffee, perhaps, is that while we can agree or at least guess that an object <code>{ ... }</code> or array <code>[ ... ]</code> is valid JSON, there are other values that are valid too. A double-quoted string is valid JSON. A number is valid JSON. Even the following values are valid JSON: <code>true</code>, <code>false</code> and <code>null</code>. And by &quot;valid JSON&quot; I mean they could be alone in a file with a 'JSON' extension, or returned in an HTTP response, with <code>application/json</code> as the declared content type, and everything would be well with the world.</p>
+<p>Getting back to my conundrum - what to call individual JSON &quot;pieces&quot;? Well, I gave myself a clue just then - the following are all valid JSON values:</p>
+<ul>
+<li>an object</li>
+<li>an array</li>
+<li>a string</li>
+<li>a number</li>
+<li>a boolean</li>
+<li>null</li>
+</ul>
+<p>So it makes complete sense to me to use the word &quot;value&quot; to refer to a piece, a lump, a stanza, of JSON. A JSON <strong>value</strong>. That's the ticket!</p>
+
+
+
+<script src="https://utteranc.es/client.js" repo="qmacro/qmacro.github.io" issue-term="title" crossorigin="anonymous" async=""></script>
+
+<ul class="links-nextprev"><li class="links-nextprev-prev">← Previous<br> <a href="/blog/posts/2021/12/01/getting-btp-resource-guids-with-the-btp-cli-part-2-json-and-jq/">Getting BTP resource GUIDs with the btp CLI – part 2 - JSON and jq</a></li><li class="links-nextprev-next">Next →<br><a href="/blog/posts/2021/12/03/fast-elegant-instructive-pick-one/">Fast, Elegant, Instructive - Pick One</a></li>
+</ul>
+
+			</heading-anchors>
+		</main>
+
+		<!-- This page `/blog/posts/2021/12/01/valid-json-and-what-to-call-each-piece/` was built on 2026-12-02T17:52:26.855Z -->
+		<script type="module" src="/dist/t-8sxMV3B9.js"></script>
+	</body>
+</html>
