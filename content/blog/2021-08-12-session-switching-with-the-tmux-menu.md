@@ -11,8 +11,7 @@ tags:
 I was looking at Waylon Walker's [tmux fzf session
 jumper](https://waylonwalker.com/tmux-fzf-session-jump/) recently, and really
 liked it, so much so that I dug into the incantations that he shared, resulting
-in a new post on this autodidactics blog (now a [tag-based
-collection](/tags/autodidactics/)): [tmux output
+in a new post on this blog: [tmux output
 formatting](/blog/posts/2021/08/06/tmux-output-formatting/).
 
 Anyway, I was still thinking about session switching yesterday, and randomly

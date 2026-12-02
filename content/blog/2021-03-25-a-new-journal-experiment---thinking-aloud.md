@@ -23,7 +23,7 @@ Of course, I also publish on the [SAP Community](https://community.sap.com) blog
 
 **My autodidactics blog**
 
-> This is now a collection of posts here on this blog, tagged with [autodidactics](/tags/autodidactics/).
+> This is now a collection of posts here on this blog.
 
 In the middle of last year I started a new, secondary blog "autodidactics" to share things I'd learned (I endeavour to be a life long learner). I was inspired to create such a blog having seen [Simon Willison's TIL (Today I Learned)](https://til.simonwillison.net/) site.
 
