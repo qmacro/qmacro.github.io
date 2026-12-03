@@ -89,3 +89,7 @@ Additionally, I have implemented some [simple rendering](https://github.com/qmac
 **Summary**
 
 And that's it, so far. As usual, I'm making this up as I go along, and things may change along the way. I've written a couple of journal entries already, [check them out](https://github.com/qmacro/thinking-aloud/blob/main/recent.md) and let me know what you think.
+
+**Update**
+
+The entries are now incorporated into this main blog as posts, each one has a [thinking-aloud](/tags/thinking-aloud) tag.
