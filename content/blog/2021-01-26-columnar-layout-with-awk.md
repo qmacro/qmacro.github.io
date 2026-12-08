@@ -17,7 +17,7 @@ Here's an example of what I started out with:
 
 ```shell
 ; find ~/gh -type l
-/Users/dja/gh/github.tools.sap/developer-relations/advocates-team-general
+/Users/dja/gh/github.tools.corp/developer-relations/advocates-team-general
 /Users/dja/gh/github.com/SAP-samples/teched2020-developer-keynote
 /Users/dja/gh/github.com/qmacro-org/auto-tweeter
 ```
@@ -26,7 +26,7 @@ and what I wanted to end up with (you can see the invocation of the script here 
 
 ```shell
 ; find ~/gh -type l | awk -F/ -vCOLS=5,6,7 -f ~/.dotfiles/scripts/cols.awk
-github.tools.sap developer-relations advocates-team-general
+github.tools.corp developer-relations advocates-team-general
 github.com       SAP-samples         teched2020-developer-keynote
 github.com       qmacro-org          auto-tweeter
 ```

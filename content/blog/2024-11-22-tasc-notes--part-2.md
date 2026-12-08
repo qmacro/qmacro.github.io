@@ -40,5 +40,5 @@ The "C" in CDL ... stands for Conceptual!
 [1]: https://www.youtube.com/watch?v=gXsqOFArqCw&list=PL6RpkC85SLQAe45xlhIfhTYB9G0mdRVjI&index=3
 [2]: /images/2024/11/key-concepts-diagram.png
 [3]: https://de.wikipedia.org/wiki/Schnapszahl
-[4]: https://pages.github.tools.sap/cap/docs/cds/aspects
+[4]: https://cap.cloud.sap/docs/cds/cdl#aspects
 [99]: /blog/posts/2024/12/06/the-art-and-science-of-cap/

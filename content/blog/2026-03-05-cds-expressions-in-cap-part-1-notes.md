@@ -21,7 +21,7 @@ for an overview of all the episodes.
 
 [05:00](https://www.youtube.com/watch?v=aiE20i5BP70&t=300s) A first look at
 expressions in the context of [the new Declarative Constraints
-feature](https://pages.github.tools.sap/cap/docs/releases/2025/dec25#declarative-constraints).
+feature](https://cap.cloud.sap/docs/guides/services/constraints).
 
 ## The family of CDS languages
 

@@ -21,7 +21,7 @@ installed at the host OS level am running it (via the proxy's CLI tool `hai`)
 there.
 
 <!-- Hyperspace LLM Proxy is at
-https://ai-docs.portal.hyperspace.tools.sap/llm-proxy/ -->
+https://ai-docs.portal.hyperspace.tools.corp/llm-proxy/ -->
 
 See the [Joule Studio CLI
 reference](https://help.sap.com/docs/joule-studio/joule-studio/cli-reference?locale=en-US)
@@ -33,7 +33,7 @@ flow.
 This section describes how to set up Claude Code and use the LLM proxy with it.
 
 <!-- Based on the "Claude Code CLI" recipe at
-https://ai-docs.portal.hyperspace.tools.sap/llm-proxy/recipes/claude/ -->
+https://ai-docs.portal.hyperspace.tools.corp/llm-proxy/recipes/claude/ -->
 
 ### Install Claude Code
 
@@ -177,7 +177,7 @@ This section describes how to install the Joule Studio CLI `jl`, and use it
 with Claude Code.
 
 <!-- The setup approach is based on "Joule Studio Dev Tools - Pro-Code Flow" at
-https://pages.github.tools.sap/btp-ai/ibd/getting-started/pro-code -->
+https://pages.github.tools.corp/btp-ai/ibd/getting-started/pro-code -->
 
 ### Install the CLI package
 
