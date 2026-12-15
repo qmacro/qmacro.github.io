@@ -23,7 +23,7 @@ yourself, but essentially it boils down to two things:
 - Multiple separate lines in Markdown (the source format I and many use for
   writing) will automatically be merged into a single paragraph when rendered
 - This means we can write each sentence as a separate line, which allows us to
-  judge and edit each sentence on their individual merits
+  judge and edit sentences on their individual merits
 
 It's a fascinating idea, one that I might try out myself. What's stopping me
 right now? Well, I like to constrain my source lines to a limited width, and I
