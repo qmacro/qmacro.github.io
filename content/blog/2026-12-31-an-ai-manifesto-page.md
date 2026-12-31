@@ -5,7 +5,7 @@ tags:
   - writing
   - personal
   - ai
-description: I created an AI manifesto page.
+description: My take on an AI manifesto for my content.
 ---
 
 As 2026 draws to a close, and with my [reflections on the
