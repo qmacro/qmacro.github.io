@@ -17,8 +17,9 @@ manifesto](https://www.bydamo.la/p/ai-manifesto) in Cassidoo's blogvent post 23
 [Survey results: Would you go back to a pre-LLM
 world/industry?](https://cassidoo.co/post/pre-llm-world-survey/), where she
 points to [her own AI manifesto](https://cassidoo.co/ai/), and decided to
-construct my own, following the pattern of making it available at
-<https://qmacro.org/ai>.
+construct my own, following the pattern of making it available at:
+
+<https://qmacro.org/ai>
 
 There's a whole heap of examples over at [slashAI.page](https://slashai.page/),
 a collection to which I've submitted my URL too.
